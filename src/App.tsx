@@ -27,6 +27,7 @@ import {
 } from './metronome/constants'
 import { loadSavedState, persistState, type SavedState } from './metronome/storage'
 import './App.css'
+import './Instrument.css'
 
 const TAP_RESET_MS = 2400
 const MAX_TAP_SAMPLES = 6
@@ -476,7 +477,6 @@ export function App() {
             <div className="section-header">
               <span className="section-label">Pattern</span>
               <div className="section-header__right">
-                <span className="section-hint">{activePattern.hint}</span>
                 {isPatternModified && (
                   <button
                     type="button"
@@ -526,9 +526,6 @@ export function App() {
           <div className="panel-section">
             <div className="section-header">
               <span className="section-label">Sound</span>
-              <span className="section-hint">
-                {SOUND_OPTIONS.find((option) => option.id === settings.sound)?.description}
-              </span>
             </div>
 
             <div className="segmented" role="group" aria-label="Metronome sound">
@@ -619,7 +616,6 @@ export function App() {
           <span><kbd>T</kbd> tap</span>
           <span><kbd>↑</kbd><kbd>↓</kbd> tempo</span>
           <span><kbd>M</kbd> mute</span>
-          <span className="shortcuts-bar__tip">click any step to accent or mute</span>
         </footer>
       </main>
     </div>
